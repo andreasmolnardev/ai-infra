@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "pinningStrategy": "vendored-snapshot",
+  "sources": {
+    "matt-pocock": {
+      "description": "Matt Pocock agent skills (Grill Me, TDD, debugging, specification verification)",
+      "repository": "TBD",
+      "pinnedRef": "local-bootstrap",
+      "skills": [
+        "grill-me",
+        "tdd",
+        "debugging",
+        "spec-verification"
+      ]
+    },
+    "expo": {
+      "description": "Expo and React Native official skills (native APIs, EAS, Expo Router)",
+      "repository": "TBD",
+      "pinnedRef": "unpinned",
+      "skills": [
+        "expo-development",
+        "react-native-native-apis",
+        "eas"
+      ]
+    },
+    "vercel": {
+      "description": "Vercel React and React Native best practices, performance, and UI quality",
+      "repository": "TBD",
+      "pinnedRef": "unpinned",
+      "skills": [
+        "react-best-practices",
+        "react-native-best-practices",
+        "web-design-guidelines"
+      ]
+    },
+    "superpowers": {
+      "description": "Superpowers systematic debugging, verification, and development workflows",
+      "repository": "TBD",
+      "pinnedRef": "unpinned",
+      "targetDir": "external/other/superpowers",
+      "skills": [
+        "systematic-debugging",
+        "verification",
+        "development-workflows"
+      ]
+    },
+    "trail-of-bits": {
+      "description": "Trail of Bits security reviews and static/manual security analysis",
+      "repository": "TBD",
+      "pinnedRef": "unpinned",
+      "targetDir": "external/other/trail-of-bits",
+      "skills": [
+        "security-review"
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+---
+name: development-workflow
+description: Orchestrates the end-to-end software development lifecycle (Request, Grill Me, Plan Management, UI Design, Implementation, Verification, Integration, Handoff) with a lightweight fast path for small tasks.
+---
+
+# Development Workflow
+
+Orchestrator for substantial engineering tasks. Delegates specialized stages to dedicated skills rather than duplicating their rules.
+
+## Fast Path (Small Tasks)
+
+Skip formal planning and UI design when **all** of the following hold:
+- Scope is small and unambiguous (e.g., a bug fix, copy tweak, small refactor, or 1–2 file change).
+- No architectural decisions or UI layout changes are needed.
+
+Even on the fast path, still run relevant verification and report results honestly.
+
+## 8-Stage Lifecycle
+
+1. **Request**
+   - Understand the task, inspect the repository, and load any project-local `AGENTS.md` and relevant `stacks/` skills.
+2. **Grill Me** (`external/matt-pocock/grill-me`)
+   - Mandatory when creating a **new** plan. Challenge assumptions, clarify requirements, and surface missing decisions.
+   - Skip when resuming an already-reviewed plan.
+3. **Plan Management** (`skills/plan-management`)
+   - Create or load the Git-based plan in `plans/active/`.
+   - Stop for user approval before implementing a newly created plan.
+4. **UI Design** (`skills/ui-design-workflow` + `skills/global-design-system`)
+   - Run whenever the task introduces or significantly changes UI.
+   - Record approved design decisions back into the plan.
+5. **Implementation**
+   - Execute phases in dependency order.
+   - For parallel work, delegate subplans or independent modules with explicit, non-overlapping file ownership (especially in a shared checkout) or isolated worktrees.
+   - Do not declare the goal finished after a single phase or initial scaffold.
+6. **Verification** (`skills/implementation-verification`)
+   - Verify builds, tests, runtime behavior, and every acceptance criterion in the plan.
+7. **Integration** (`skills/git-branch-cleanup`, `skills/deployment-verification`)
+   - Audit branches/PRs (read-only until approved) and verify deployment readiness where applicable.
+8. **Handoff** (`skills/implementation-handoff`)
+   - Summarize completed work, remaining tasks, PR status, and next deployment/merge steps.
+   - Archive completed plans in `plans/archive/`.
