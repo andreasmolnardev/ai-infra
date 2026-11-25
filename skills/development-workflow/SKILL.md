@@ -18,7 +18,7 @@ Even on the fast path, still run relevant verification and report results honest
 ## 8-Stage Lifecycle
 
 1. **Request & Probe Reality First**
-   - Understand the task, inspect the repository, and load any project-local `AGENTS.md` and relevant `stacks/` skills.
+   - Understand the task, inspect the repository, and load any project-local `AGENTS.md` and relevant `tools/` skills.
    - Run a read-only discovery pass on live state (`git status`, running containers/services, target clients) before proposing architecture or editing infra/config—never guess topology.
 2. **Grill Me** (`external/matt-pocock/grill-me`)
    - Mandatory when creating a **new** plan. Challenge assumptions, clarify requirements, and surface missing decisions.

@@ -7,7 +7,7 @@ Roadmap for turning this repository into a centralized, Git-based AI development
 ## Phase 1: Repository Foundation & Standards
 
 - [x] **Scaffold directory structure**
-  - Create `skills/`, `stacks/`, `external/`, `integrations/`, and `plans/active/` + `plans/archive/`.
+  - Create `skills/`, `tools/`, `external/`, `integrations/`, and `plans/active/` + `plans/archive/`.
 - [x] **Write root `AGENTS.md`**
   - Keep concise; define global behavioral rules (parallel agent file ownership, goal completion standards, verification distinctions, read-only branch cleanup until approval, local-overrides-global precedence).
 - [x] **Define skill authoring standard**
@@ -63,14 +63,16 @@ Roadmap for turning this repository into a centralized, Git-based AI development
 
 ---
 
-## Phase 5: Stack-Specific Skills
+## Phase 5: Tool & Stack Skills (`tools/`)
 
-- [x] **`stacks/slopstack/`** — Shared Slopstack architecture and development conventions.
-- [x] **`stacks/react/`** — React conventions and patterns.
-- [x] **`stacks/react-native/`** — React Native conventions.
-- [x] **`stacks/expo/`** — Expo workflows, native APIs, and EAS conventions.
-- [x] **`stacks/go/`** — Go project structure, testing, and idioms.
-- [x] **`stacks/docker/`** — Dockerfile, Compose, and image tagging conventions.
+- [x] **`tools/openpencil/`** — OpenPencil MCP design brainstorming and mockup workflow.
+- [x] **`tools/slopstack/`** — Shared Slopstack architecture and development conventions.
+- [x] **`tools/homelab-ops/`** — Homelab deployment and service operations.
+- [x] **`tools/react/`** — React conventions and patterns.
+- [x] **`tools/react-native/`** — React Native conventions.
+- [x] **`tools/expo/`** — Expo workflows, native APIs, and EAS conventions.
+- [x] **`tools/go/`** — Go project structure, testing, and idioms.
+- [x] **`tools/docker/`** — Dockerfile, Compose, and image tagging conventions.
 
 ---
 

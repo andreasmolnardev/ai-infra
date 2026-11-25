@@ -11,14 +11,14 @@ Use when bringing an existing repository into the centralized AI workflow.
 
 1. **Read-only discovery pass**
    - Detect the actual default branch, package manager, build/test/lint commands, and deployment target (e.g., homelab stack, EAS, Docker).
-   - Identify the tech stack (`stacks/` matches) and any existing design system, tokens, or component library.
+   - Identify the tech stack (`tools/` matches) and any existing design system, tokens, or component library.
    - Check for existing docs, `AGENTS.md`, `CLAUDE.md`, or CI workflows so nothing is duplicated or contradicted.
 2. **Scaffold workflow structure**
    - Create `plans/active/` and `plans/archive/` (with `.gitkeep` if empty).
    - Create or update the project-local `AGENTS.md` with:
      - Project overview and architecture boundaries.
      - Exact build, test, lint, and local dev commands (and any PATH/tool quirks).
-     - Which `stacks/` skills apply.
+     - Which `tools/` skills apply.
      - Local design system / brand guideline pointers (if UI-facing).
      - Deployment/verification notes (e.g., homelab service name, health endpoint).
 3. **Add project-local skills (only if needed)**

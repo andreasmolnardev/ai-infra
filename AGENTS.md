@@ -26,5 +26,5 @@ These rules apply across all repositories unless explicitly overridden by a proj
 
 - **Dirty-tree hygiene**: Check `git status` before starting, never revert or overwrite unrelated dirty files, and run a `git diff` self-audit before committing or handing back.
 - **Branch cleanup**: Audit branches against the repository's actual default branch (accounting for squash-merges and cherry-picks). Remain read-only until explicit user approval.
-- **Design systems**: Respect the project's existing `DESIGN.md`, tokens, and component library first. Use `brand-guidelines` for visual identity/foundations, `design-unslop` when creating/reviewing/refining UI, and `design-bootstrapping` (with Slopstack Design when available) for larger mockup-driven projects.
+- **Design systems**: Respect the project's existing `DESIGN.md`, tokens, and component library first. Use `brand-guidelines` for visual identity/foundations, `design-unslop` when creating/reviewing/refining UI, and `design-bootstrapping` (with OpenPencil MCP via `tools/openpencil`) for larger mockup-driven projects.
 - **Retrospectives**: When identifying repeated agent mistakes, propose improvements to skills or `AGENTS.md`—never silently rewrite them without approval.
