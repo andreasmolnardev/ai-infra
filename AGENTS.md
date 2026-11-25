@@ -20,7 +20,7 @@ These rules apply across all repositories unless explicitly overridden by a proj
   3. Requirements satisfied
   4. Deployment completed
 - **Handoffs**: At meaningful milestones, report completed work, remaining tasks, PR status, and deployment steps.
-- **Next logical steps**: When doing coding work, always end the response with a short **Next Logical Steps** section suggesting the clearest follow-up actions.
+- **Next steps**: When doing coding work, always end the response with a short **Next Steps** section suggesting the clearest follow-up actions.
 - **Delivery modes**: Default "complete this goal" uses `full-stop` (prove, PR, green CI, stop before merge). Only merge and deploy to the homelab when explicitly asked for `full-send`.
 
 ## Safety & Hygiene
