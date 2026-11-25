@@ -2,6 +2,15 @@
 
 Centralized, Git-based AI development infrastructure for coding agents (**T3 Code**, **Codex**, and **OpenCode**).
 
+## Quick Setup Prompt
+
+Copy and paste this prompt into your coding agent of choice (with this repo cloned locally) to link `AGENTS.md` and all skills into that agent's global configuration:
+
+```text
+Read /home/andrew/ai-infra/skills/adopt-agent/SKILL.md and follow it to adopt this agent into my ai-infra setup.
+Inspect my global config and skills directories for this agent first, symlink AGENTS.md and all skills from skills/, tools/, and external/ idempotently (without overwriting any existing non-symlink user files), and verify that all skills are discovered cleanly.
+```
+
 ## Structure
 
 ```text
