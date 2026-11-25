@@ -17,8 +17,9 @@ Even on the fast path, still run relevant verification and report results honest
 
 ## 8-Stage Lifecycle
 
-1. **Request**
+1. **Request & Probe Reality First**
    - Understand the task, inspect the repository, and load any project-local `AGENTS.md` and relevant `stacks/` skills.
+   - Run a read-only discovery pass on live state (`git status`, running containers/services, target clients) before proposing architecture or editing infra/config—never guess topology.
 2. **Grill Me** (`external/matt-pocock/grill-me`)
    - Mandatory when creating a **new** plan. Challenge assumptions, clarify requirements, and surface missing decisions.
    - Skip when resuming an already-reviewed plan.
@@ -34,8 +35,8 @@ Even on the fast path, still run relevant verification and report results honest
    - Do not declare the goal finished after a single phase or initial scaffold.
 6. **Verification** (`skills/implementation-verification`)
    - Verify builds, tests, runtime behavior, and every acceptance criterion in the plan.
-7. **Integration** (`skills/git-branch-cleanup`, `skills/deployment-verification`)
-   - Audit branches/PRs (read-only until approved) and verify deployment readiness where applicable.
+7. **Integration** (`skills/git-branch-cleanup`, `skills/deployment-verification`, `skills/full-stop`, `skills/full-send`)
+   - Audit branches/PRs (read-only until approved) and follow the requested delivery mode: `full-stop` (stop at merge-ready PR) or `full-send` (merge, deploy to homelab, and verify live).
 8. **Handoff** (`skills/implementation-handoff`)
    - Summarize completed work, remaining tasks, PR status, and next deployment/merge steps.
    - Archive completed plans in `plans/archive/`.

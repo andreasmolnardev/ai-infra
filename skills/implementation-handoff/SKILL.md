@@ -22,7 +22,8 @@ Provide a concise, scannable report with these sections:
 5. **Merge & Deployment Next Steps**
    - Concrete actions required to merge, release, or verify in production/staging (migrations, env vars, image builds, etc.).
 
-## Plan Hygiene
+## Plan & Git Hygiene
 
+- Run a `git status` and `git diff` self-audit before handing off to confirm every changed line belongs to the current request and no stray or unrelated files were touched.
 - Update `## Progress` and `## Delivery` in the active plan before handing off.
 - If the entire goal is complete and merged/delivered, move the plan from `plans/active/` to `plans/archive/`.

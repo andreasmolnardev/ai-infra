@@ -11,6 +11,10 @@ Turn recurring agent mistakes into small, concrete improvements to skills and in
 
 **Propose changes—never automatically rewrite skills or `AGENTS.md` without explicit user approval.**
 
+## Mid-Session Trigger (`correction-to-rule`)
+
+Whenever the user corrects an architectural assumption, topology guess, or workflow preference during a session, propose a concise 1-line addition to the project's `AGENTS.md`, `plans/`, or relevant skill at the end of the turn—always asking before writing.
+
 ## Procedure
 
 1. **Collect evidence**

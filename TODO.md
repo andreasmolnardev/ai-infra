@@ -95,6 +95,6 @@ Roadmap for turning this repository into a centralized, Git-based AI development
 
 ## Phase 8: Audit, Dogfooding & Iteration
 
-- [ ] **Complete T3 Code conversation audit** — Extract any remaining patterns, conventions, or recurring mistakes from past threads.
+- [x] **Complete T3 Code conversation audit** — Audited past threads and folded behavioral findings (`probe-reality-first`, dirty-tree hygiene, stale-daemon/UI-preview gates, adversarial self-review, mid-session `correction-to-rule`) plus `full-stop` / `full-send` delivery skills.
 - [ ] **Dogfood on a real project** — Run the full workflow (Grill Me → Plan → Design → Implement → Verify → Handoff) end-to-end.
 - [ ] **Run first Development Retrospective** — Refine skill triggers, trim bloat, and tighten `AGENTS.md`.

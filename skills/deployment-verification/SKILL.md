@@ -11,9 +11,9 @@ Confirm that built artifacts match the expected Git commit and are healthy in th
 
 1. **Source commit**: Identify the expected Git SHA / release tag.
 2. **Image & registry**: Verify the Docker image was built from that commit and pushed with the expected tag/digest (avoid relying on `:latest` without checking the digest).
-3. **Deployment state**: Check the orchestrator / host (Docker Compose, Kubernetes, Fly, Railway, etc.) to confirm the new revision rolled out and old/crashing containers are not serving traffic.
-4. **Running version & health**:
+3. **Rebuild, restart & rollout**: Rebuild/restart the affected service (`stacks` CLI, `docker compose`, or orchestrator) and confirm the new revision rolled out with no stale or crashing containers serving traffic.
+4. **Running version & live smoke check**:
    - Check health endpoints, version endpoints, or container image digests on the running service.
-   - Inspect startup logs for errors or failed migrations.
+   - Run a live smoke test / tool call *after* the restart and inspect startup logs for errors or failed migrations.
 5. **Report**
    - State the expected SHA, deployed image digest/tag, health check result, and any discrepancies.

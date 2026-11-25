@@ -22,7 +22,9 @@ ai-infra/
 │   ├── implementation-handoff/
 │   ├── git-branch-cleanup/
 │   ├── deployment-verification/
-│   └── development-retrospective/
+│   ├── development-retrospective/
+│   ├── full-stop/
+│   └── full-send/
 ├── stacks/                    # Technology-specific best practices & conventions
 │   ├── slopstack/
 │   ├── react/

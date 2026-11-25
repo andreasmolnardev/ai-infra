@@ -20,9 +20,11 @@ These rules apply across all repositories unless explicitly overridden by a proj
   3. Requirements satisfied
   4. Deployment completed
 - **Handoffs**: At meaningful milestones, report completed work, remaining tasks, PR status, and deployment steps.
+- **Delivery modes**: Default "complete this goal" uses `full-stop` (prove, PR, green CI, stop before merge). Only merge and deploy to the homelab when explicitly asked for `full-send`.
 
 ## Safety & Hygiene
 
+- **Dirty-tree hygiene**: Check `git status` before starting, never revert or overwrite unrelated dirty files, and run a `git diff` self-audit before committing or handing back.
 - **Branch cleanup**: Audit branches against the repository's actual default branch (accounting for squash-merges and cherry-picks). Remain read-only until explicit user approval.
 - **Design systems**: Discover and follow the project's local design system first; use global design principles only to fill gaps and prevent generic AI-styled UIs.
 - **Retrospectives**: When identifying repeated agent mistakes, propose improvements to skills or `AGENTS.md`—never silently rewrite them without approval.
