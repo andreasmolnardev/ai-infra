@@ -26,8 +26,8 @@ Even on the fast path, still run relevant verification and report results honest
 3. **Plan Management** (`skills/plan-management`)
    - Create or load the Git-based plan in `plans/active/`.
    - Stop for user approval before implementing a newly created plan.
-4. **UI Design** (`skills/design-bootstrapping` + `skills/brand-guidelines`)
-   - Run whenever the task introduces new apps, screens, or significant UI changes.
+4. **UI Design** (`skills/brand-guidelines`, `skills/design-bootstrapping`, `skills/design-unslop`)
+   - Use `brand-guidelines` to follow or establish visual identity/tokens, `design-bootstrapping` for larger projects needing editable mockups, and `design-unslop` to review/refine interfaces.
    - Record approved design decisions back into the plan.
 5. **Implementation**
    - Execute phases in dependency order.

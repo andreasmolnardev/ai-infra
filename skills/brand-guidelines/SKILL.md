@@ -1,23 +1,28 @@
 ---
 name: brand-guidelines
-description: Enforces project-local brand guidelines and design systems first, using global UI principles to maintain visual consistency and prevent generic AI-generated interfaces.
+description: Establishes and enforces intentional product identity, visual foundations, reusable design tokens, and DESIGN.md conventions before or during UI implementation.
 ---
 
 # Brand Guidelines
 
-Ensures every UI change feels cohesive, intentional, and true to the project's brand—never generic AI boilerplate.
+Establishes a consistent, recognizable, maintainable visual identity and ensures every UI change respects it.
 
 ## Precedence Rule
 
-1. **Inspect the project first**: Look for brand guidelines, design tokens, theme files, Tailwind/CSS variables, typography scales, component libraries, and existing screens.
-2. **Local brand & design system win**: Never introduce competing styling systems, ad-hoc colors, unrequested dividers/taglines/cards, or "expressive" defaults that clash with the project.
-3. **Global principles fill gaps**: Apply the baseline below only where the project has no established rule.
+1. **Inspect the project first**: Look for `DESIGN.md`, brand guidelines, design tokens, theme files, Tailwind/CSS variables, typography scales, component libraries, and existing screens.
+2. **Local brand & design system win**: Never introduce competing styling systems, ad-hoc colors, or unrequested decorative defaults that clash with the project.
+3. **Establish foundations for new/unstructured projects**: When no design system exists yet, define one before building individual screens.
 
-## Baseline Principles
+## Establishing Foundations (New Projects)
 
-- **Intentional hierarchy**: Clear visual weight between primary actions, secondary controls, metadata, and destructive actions.
-- **Restrained palette**: Semantic surface/text/border tokens; avoid gratuitous gradients, neon glows, rainbow badges, and excessive shadows.
-- **Consistent spacing & rhythm**: Predictable spacing scale; avoid cramped cards or arbitrary margins.
-- **Real content & states**: Design for empty, loading, error, and dense-data states—not just an idealized 3-item happy path.
-- **Accessible by default**: Readable contrast, keyboard focus states, clear labels, and sensible touch/click targets.
-- **Match platform idioms**: Respect web vs. iOS/Android native patterns.
+1. **Understand the product**: Purpose, audience, primary workflows, information density, target platforms, and constraints. Let the product drive the layout—never a generic dashboard template.
+2. **Define visual direction**: Brand personality, restrained primary/neutral palette, typography, surface hierarchy, spacing/density, radii, iconography, and motion principles. Offer distinct alternatives when direction is uncertain.
+3. **Define reusable conventions**: Navigation, page layouts/headings, buttons/inputs, lists/tables, dialogs/popovers, forms, loading/empty/error states, responsive rules, and light/dark modes. For shadcn-based projects, customize shared tokens and primitives rather than styling screens ad hoc.
+4. **Document in `DESIGN.md`**: Keep it concise, actionable, and tied to actual tokens/components (application code remains the source of truth).
+5. **Unslop pass**: Run `skills/design-unslop` before finalizing foundations to strip out generic AI defaults.
+
+## Default Preferences (When Project Has None)
+
+- Functional, minimal, flat, balanced-to-compact density, content-first layouts.
+- Clear headings without redundant descriptions; restrained color and decoration.
+- Accessible, responsive, and native to the target platform.

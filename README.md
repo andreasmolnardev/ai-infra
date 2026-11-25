@@ -17,8 +17,10 @@ ai-infra/
 │   ├── development-workflow/
 │   ├── plan-management/
 │   ├── onboard-project/
+│   ├── adopt-agent/
 │   ├── brand-guidelines/
 │   ├── design-bootstrapping/
+│   ├── design-unslop/
 │   ├── implementation-verification/
 │   ├── implementation-handoff/
 │   ├── local-cleanup/
