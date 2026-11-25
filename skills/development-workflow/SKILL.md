@@ -26,8 +26,8 @@ Even on the fast path, still run relevant verification and report results honest
 3. **Plan Management** (`skills/plan-management`)
    - Create or load the Git-based plan in `plans/active/`.
    - Stop for user approval before implementing a newly created plan.
-4. **UI Design** (`skills/ui-design-workflow` + `skills/global-design-system`)
-   - Run whenever the task introduces or significantly changes UI.
+4. **UI Design** (`skills/design-bootstrapping` + `skills/brand-guidelines`)
+   - Run whenever the task introduces new apps, screens, or significant UI changes.
    - Record approved design decisions back into the plan.
 5. **Implementation**
    - Execute phases in dependency order.
@@ -35,8 +35,9 @@ Even on the fast path, still run relevant verification and report results honest
    - Do not declare the goal finished after a single phase or initial scaffold.
 6. **Verification** (`skills/implementation-verification`)
    - Verify builds, tests, runtime behavior, and every acceptance criterion in the plan.
-7. **Integration** (`skills/git-branch-cleanup`, `skills/deployment-verification`, `skills/full-stop`, `skills/full-send`)
-   - Audit branches/PRs (read-only until approved) and follow the requested delivery mode: `full-stop` (stop at merge-ready PR) or `full-send` (merge, deploy to homelab, and verify live).
+7. **Integration & Cleanup** (`skills/local-cleanup`, `skills/repo-cleanup`, `skills/deployment-verification`, `skills/full-stop`, `skills/full-send`)
+   - Run `local-cleanup` on the task's working tree; use `repo-cleanup` for broader branch/PR/issue audits (read-only until approved).
+   - Follow the requested delivery mode: `full-stop` (stop at merge-ready PR) or `full-send` (merge, deploy to homelab, and verify live).
 8. **Handoff** (`skills/implementation-handoff`)
    - Summarize completed work, remaining tasks, PR status, and next deployment/merge steps.
    - Archive completed plans in `plans/archive/`.

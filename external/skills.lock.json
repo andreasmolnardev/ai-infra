@@ -15,7 +15,7 @@
     },
     "expo": {
       "description": "Expo and React Native official skills (native APIs, EAS, Expo Router)",
-      "repository": "TBD",
+      "repository": "https://github.com/expo/skills",
       "pinnedRef": "unpinned",
       "skills": [
         "expo-development",
@@ -25,7 +25,7 @@
     },
     "vercel": {
       "description": "Vercel React and React Native best practices, performance, and UI quality",
-      "repository": "TBD",
+      "repository": "https://github.com/vercel-labs/agent-skills",
       "pinnedRef": "unpinned",
       "skills": [
         "react-best-practices",
@@ -35,7 +35,7 @@
     },
     "superpowers": {
       "description": "Superpowers systematic debugging, verification, and development workflows",
-      "repository": "TBD",
+      "repository": "https://github.com/obra/superpowers",
       "pinnedRef": "unpinned",
       "targetDir": "external/other/superpowers",
       "skills": [
@@ -46,7 +46,7 @@
     },
     "trail-of-bits": {
       "description": "Trail of Bits security reviews and static/manual security analysis",
-      "repository": "TBD",
+      "repository": "https://github.com/trailofbits/skills",
       "pinnedRef": "unpinned",
       "targetDir": "external/other/trail-of-bits",
       "skills": [

@@ -16,17 +16,20 @@ ai-infra/
 ├── skills/                    # Global, stack-agnostic workflow skills
 │   ├── development-workflow/
 │   ├── plan-management/
-│   ├── ui-design-workflow/
-│   ├── global-design-system/
+│   ├── onboard-project/
+│   ├── brand-guidelines/
+│   ├── design-bootstrapping/
 │   ├── implementation-verification/
 │   ├── implementation-handoff/
-│   ├── git-branch-cleanup/
+│   ├── local-cleanup/
+│   ├── repo-cleanup/
 │   ├── deployment-verification/
 │   ├── development-retrospective/
 │   ├── full-stop/
 │   └── full-send/
 ├── stacks/                    # Technology-specific best practices & conventions
 │   ├── slopstack/
+│   ├── homelab-ops/
 │   ├── react/
 │   ├── react-native/
 │   ├── expo/
