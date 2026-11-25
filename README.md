@@ -56,3 +56,45 @@ ai-infra/
 2. **Stack skills** (`stacks/<tech>/`) — loaded when working in that technology
 3. **Global skills** (`skills/<name>/`) — loaded when relevant to the current workflow stage
 4. **Global `AGENTS.md`** — concise baseline rules
+
+## Skills Catalog
+
+### Global Workflow Skills (`skills/`)
+
+| Skill | Used For |
+| --- | --- |
+| [`development-workflow`](skills/development-workflow/SKILL.md) | Orchestrates the 8-stage lifecycle (*Request & Probe → Grill Me → Plan → UI Design → Implementation → Verification → Integration & Cleanup → Handoff*) with a fast path for small tasks. |
+| [`plan-management`](skills/plan-management/SKILL.md) | Creates, maintains, and archives Git-based plans in `plans/active/` and `plans/archive/`, enforcing `grill-me` on new plans. |
+| [`onboard-project`](skills/onboard-project/SKILL.md) | Integrates an existing repository into this workflow (`AGENTS.md`, `plans/`, stack references, local commands). |
+| [`adopt-agent`](skills/adopt-agent/SKILL.md) | Idempotently symlinks this repo's global `AGENTS.md`, `skills/`, `stacks/`, and `external/` skills into a target agent's global config. |
+| [`brand-guidelines`](skills/brand-guidelines/SKILL.md) | Establishes and enforces product identity, reusable design tokens, and `DESIGN.md` conventions. |
+| [`design-bootstrapping`](skills/design-bootstrapping/SKILL.md) | Brainstorms and builds editable UI mockups for larger projects in Slopstack Design (or Open Pencil MCP) and syncs approvals to the Git plan. |
+| [`design-unslop`](skills/design-unslop/SKILL.md) | Reviews and refines interfaces to remove generic AI-generated design patterns and improve visual hierarchy. |
+| [`implementation-verification`](skills/implementation-verification/SKILL.md) | Verifies builds, tests, runtime behavior, stale daemons, UI previews, and plan acceptance criteria with honest 3-bucket reporting and adversarial self-review. |
+| [`implementation-handoff`](skills/implementation-handoff/SKILL.md) | Produces structured milestone/end-of-work summaries (completed work, verification status, remaining tasks, PR state, deployment steps) after a `git diff` self-audit. |
+| [`local-cleanup`](skills/local-cleanup/SKILL.md) | Post-task cleanup of the working tree: audits `git status`/`git diff`, removes scratch files and stray edits, and tidies task-scoped branches/worktrees. |
+| [`repo-cleanup`](skills/repo-cleanup/SKILL.md) | Read-only holistic repo audit surfacing branches ahead of default (including squash-merged/cherry-picked), open PRs, open issues, stale worktrees, and completed plans. |
+| [`deployment-verification`](skills/deployment-verification/SKILL.md) | Verifies Docker images, registry tags/digests, service rebuild/restart, health endpoints, and live smoke checks. |
+| [`development-retrospective`](skills/development-retrospective/SKILL.md) | Captures repeated agent mistakes (and mid-session `correction-to-rule` proposals) to improve skills or `AGENTS.md` with user approval. |
+| [`docs-audit`](skills/docs-audit/SKILL.md) | Verifies every concrete claim in repo docs against the actual codebase and opens focused PR(s) for outdated docs. |
+| [`full-stop`](skills/full-stop/SKILL.md) | Default "complete this goal" mode: implement, prove, self-review, open PR, babysit CI, and stop when ready to merge. |
+| [`full-send`](skills/full-send/SKILL.md) | Autonomous end-to-end delivery: runs `full-stop`, merges the PR, deploys to the homelab, and verifies the live running service. |
+
+### Stack Skills (`stacks/`)
+
+| Skill | Used For |
+| --- | --- |
+| [`slopstack`](stacks/slopstack/SKILL.md) | Shared Slopstack architecture, end-to-end type safety, self-hosted portability, and plan/design sync. |
+| [`homelab-ops`](stacks/homelab-ops/SKILL.md) | Homelab deployment and service operations (`stacks` CLI, Docker Compose, Caddy, MCP daemons, scoped restarts). |
+| [`react`](stacks/react/SKILL.md) | React component structure, derived state, effect hygiene, async states, and rendering performance. |
+| [`react-native`](stacks/react-native/SKILL.md) | React Native platform idioms, virtualized lists, native primitives, and offline/network resilience. |
+| [`expo`](stacks/expo/SKILL.md) | Expo CNG (`app.config.ts`), first-party `expo-*` SDK packages, EAS profiles, and target-platform checks. |
+| [`go`](stacks/go/SKILL.md) | Go error wrapping, `context.Context` propagation, small consumer interfaces, structured concurrency, and `go test -race`. |
+| [`docker`](stacks/docker/SKILL.md) | Multi-stage builds, layer caching, pinned base images, non-root runtimes, SHA/semver tagging, and healthchecks. |
+
+### External Skills (`external/`)
+
+| Skill / Source | Used For |
+| --- | --- |
+| [`matt-pocock/grill-me`](external/matt-pocock/grill-me/SKILL.md) | Mandatory interview on newly created plans to challenge assumptions and resolve missing decisions before finalizing. |
+| `external/{expo,vercel,other}/` | Version-pinned third-party skill collections tracked in [`external/skills.lock.json`](external/skills.lock.json). |
