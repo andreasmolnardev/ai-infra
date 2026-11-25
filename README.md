@@ -27,6 +27,7 @@ ai-infra/
 │   ├── repo-cleanup/
 │   ├── deployment-verification/
 │   ├── development-retrospective/
+│   ├── docs-audit/
 │   ├── full-stop/
 │   └── full-send/
 ├── stacks/                    # Technology-specific best practices & conventions
