@@ -40,4 +40,5 @@ Even on the fast path, still run relevant verification and report results honest
    - Follow the requested delivery mode: `full-stop` (stop at merge-ready PR) or `full-send` (merge, deploy to homelab, and verify live).
 8. **Handoff** (`skills/implementation-handoff`)
    - Summarize completed work, remaining tasks, PR status, and next deployment/merge steps.
+   - Always end coding responses with a brief **Next Logical Steps** section.
    - Archive completed plans in `plans/archive/`.
