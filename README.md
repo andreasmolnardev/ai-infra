@@ -105,7 +105,12 @@ ai-infra/
 
 ### External Skills (`external/`)
 
-| Skill / Source | Used For |
+All external skills are vendored snapshots version-pinned by commit SHA in [`external/skills.lock.json`](external/skills.lock.json):
+
+| Source | Vendored Skills |
 | --- | --- |
-| [`matt-pocock/grill-me`](external/matt-pocock/grill-me/SKILL.md) | Mandatory interview on newly created plans to challenge assumptions and resolve missing decisions before finalizing. |
-| `external/{expo,vercel,other}/` | Version-pinned third-party skill collections tracked in [`external/skills.lock.json`](external/skills.lock.json). |
+| **Matt Pocock** (`external/matt-pocock/`) | `grill-me`, `grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `tdd`, `diagnosing-bugs` |
+| **Expo** (`external/expo/`) | `expo-overview`, `expo-router`, `expo-native-ui`, `expo-dev-client`, `eas-workflows`, `eas-update` |
+| **Vercel** (`external/vercel/`) | `react-best-practices`, `react-native-skills`, `composition-patterns`, `web-design-guidelines` |
+| **Superpowers** (`external/other/superpowers/`) | `systematic-debugging`, `verification-before-completion`, `dispatching-parallel-agents` |
+| **Trail of Bits** (`external/other/trail-of-bits/`) | `sharp-edges`, `spec-to-code-compliance`, `supply-chain-risk-auditor` |

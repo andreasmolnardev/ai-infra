@@ -1,56 +1,69 @@
 {
   "version": 1,
   "pinningStrategy": "vendored-snapshot",
+  "syncedAt": "2026-11-25T20:23:00Z",
   "sources": {
     "matt-pocock": {
-      "description": "Matt Pocock agent skills (Grill Me, TDD, debugging, specification verification)",
-      "repository": "TBD",
-      "pinnedRef": "local-bootstrap",
+      "description": "Matt Pocock agent skills (Grill Me, Grill With Docs, To Spec, To Tickets, Implement, TDD, Diagnosing Bugs)",
+      "repository": "https://github.com/mattpocock/skills",
+      "pinnedRef": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
+      "targetDir": "external/matt-pocock",
       "skills": [
         "grill-me",
+        "grill-with-docs",
+        "to-spec",
+        "to-tickets",
+        "implement",
         "tdd",
-        "debugging",
-        "spec-verification"
+        "diagnosing-bugs"
       ]
     },
     "expo": {
-      "description": "Expo and React Native official skills (native APIs, EAS, Expo Router)",
+      "description": "Expo and React Native official skills (overview, router, native UI, dev client, EAS)",
       "repository": "https://github.com/expo/skills",
-      "pinnedRef": "unpinned",
+      "pinnedRef": "c5e536273b6b4a7a3ad5dd9d74b6098c15138b21",
+      "targetDir": "external/expo",
       "skills": [
-        "expo-development",
-        "react-native-native-apis",
-        "eas"
+        "expo-overview",
+        "expo-router",
+        "expo-native-ui",
+        "expo-dev-client",
+        "eas-workflows",
+        "eas-update"
       ]
     },
     "vercel": {
-      "description": "Vercel React and React Native best practices, performance, and UI quality",
+      "description": "Vercel React and React Native best practices, composition patterns, and web design guidelines",
       "repository": "https://github.com/vercel-labs/agent-skills",
-      "pinnedRef": "unpinned",
+      "pinnedRef": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "targetDir": "external/vercel",
       "skills": [
         "react-best-practices",
-        "react-native-best-practices",
+        "react-native-skills",
+        "composition-patterns",
         "web-design-guidelines"
       ]
     },
     "superpowers": {
-      "description": "Superpowers systematic debugging, verification, and development workflows",
+      "description": "Superpowers systematic debugging, verification before completion, and parallel agent dispatching",
       "repository": "https://github.com/obra/superpowers",
-      "pinnedRef": "unpinned",
+      "pinnedRef": "22f0b463e7a5e579904dd6211a520321035526f7",
       "targetDir": "external/other/superpowers",
       "skills": [
         "systematic-debugging",
-        "verification",
-        "development-workflows"
+        "verification-before-completion",
+        "dispatching-parallel-agents"
       ]
     },
     "trail-of-bits": {
-      "description": "Trail of Bits security reviews and static/manual security analysis",
+      "description": "Trail of Bits security reviews, sharp-edge detection, spec-to-code compliance, and supply chain risk auditing",
       "repository": "https://github.com/trailofbits/skills",
-      "pinnedRef": "unpinned",
+      "pinnedRef": "149d7b21f4067765b82e67029730b42d228ef4b4",
       "targetDir": "external/other/trail-of-bits",
       "skills": [
-        "security-review"
+        "sharp-edges",
+        "spec-to-code-compliance",
+        "supply-chain-risk-auditor"
       ]
     }
   }
