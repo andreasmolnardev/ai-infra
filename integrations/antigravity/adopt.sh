@@ -8,7 +8,10 @@ if [[ -n "${GEMINI_HOME:-}" && "${GEMINI_HOME}" != "${HOME}/.gemini" ]]; then
   TARGETS+=("${GEMINI_HOME}/config")
 fi
 
-mapfile -t SKILL_DIRS < <(
+SKILL_DIRS=()
+while IFS= read -r dir; do
+  SKILL_DIRS+=("$dir")
+done < <(
   find "${REPO_ROOT}/skills" "${REPO_ROOT}/tools" "${REPO_ROOT}/external" \
     -mindepth 2 -maxdepth 4 -name "SKILL.md" -exec dirname {} \; | sort -u
 )
