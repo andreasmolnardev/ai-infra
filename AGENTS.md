@@ -2,30 +2,44 @@
 
 These rules apply across all repositories unless explicitly overridden by a project-local `AGENTS.md` or local skill. Project-local conventions always take precedence.
 
-## Core Principles
+## Project Knowledge
+
+- Every onboarded project must maintain `AGENTS.md`, `GLOSSARY.md`, and `ARCHITECTURE.md` (plus `DESIGN.md` for UI projects and `docs/adr/` for significant architectural decisions).
+- Project-local `AGENTS.md` must reference these documents and specify when to consult them.
+- Load project knowledge progressively—never dump every document into context upfront.
+- Always challenge ambiguous, overloaded, or conflicting domain terminology; use canonical `GLOSSARY.md` terms across discussions, specs, docs, and code.
+- Keep `ARCHITECTURE.md` synchronized with actual implementation and record significant, hard-to-reverse trade-offs as ADRs under `docs/adr/`.
+- Update relevant project documentation as part of implementation.
+
+## Drafting & Planning
 
 - **Skills are progressive**: Load only the skills relevant to the current task. Keep skills small, focused, and composable.
-- **Plans are specs**: Substantial work is driven by Git-based plans in `plans/active/` rather than a separate spec system.
-- **Grill before finalizing**: Every newly created plan must go through `grill-me` to challenge assumptions and resolve missing decisions. Resuming an already-reviewed plan skips `grill-me`.
-- **Plan ≠ approval to implement**: Creating or updating a plan does not automatically authorize implementation.
-- **Avoid overhead on small tasks**: Trivial fixes and single-file changes should skip formal planning and design stages.
+- **Draft substantial work**: Use `/draft` (`skills/draft`) to explore, challenge, and specify substantial work. Skip formal drafting for trivial, unambiguous tasks.
+- **Investigate first, decide together**: Independently research discoverable facts; interview the user in dependency-aware rounds with a recommended answer for every decision.
+- **Plans are specs**: Git-based plans in `plans/active/` are the canonical implementation specifications. Define testing decisions and acceptance criteria before implementation.
+- **Drafting ≠ approval to implement**: Creating, drafting, or reviewing a plan does not authorize implementation. When resuming approved work, reopen only decisions affected by material changes.
 
-## Execution & Delegation
+## Implementation & Delegation
 
-- **Parallel agents**: Support dependency-aware delegation. Multiple agents may work in a shared checkout only when each agent has explicit, non-overlapping file ownership.
-- **Goal completion**: Never declare a goal finished because a single phase, scaffold, or happy-path prototype is complete. Track remaining phases and acceptance criteria explicitly.
-- **Honest verification**: Always distinguish between:
+- **Vertical slices**: Prefer independently verifiable vertical (tracer-bullet) implementation slices over horizontal technology-layer assignments (except wide mechanical refactors).
+- **Parallel agents**: Execute unblocked slices in parallel where ownership and integration boundaries permit. Multiple agents in a shared checkout require explicit, non-overlapping file ownership; otherwise use isolated worktrees.
+- **TDD & continuous verification**: Use test-driven development (`external/matt-pocock/tdd`) where appropriate, testing observable behavior rather than internal implementation details.
+- **Goal completion**: Never declare a goal finished because a single phase, scaffold, or happy-path prototype is complete. Keep plan `Progress` and `Delivery` current.
+
+## Verification & Delivery
+
+- **Independent reviews**: For substantial changes, run independent fresh-context reviews against engineering standards and the approved specification (plus design quality for UI changes).
+- **Honest verification**: Always verify actual runtime behavior and distinguish between:
   1. Code written
   2. Tests / builds passed
   3. Requirements satisfied
   4. Deployment completed
-- **Handoffs**: At meaningful milestones, report completed work, remaining tasks, PR status, and deployment steps.
-- **Next steps**: When doing coding work, always end the response with a short **Next Steps** section suggesting the clearest follow-up actions.
-- **Delivery modes**: Default "complete this goal" uses `full-stop` (prove, PR, green CI, stop before merge). Only merge and deploy to the homelab when explicitly asked for `full-send`.
+- **Delivery modes**: Default "complete this goal" uses `/full-stop` (prove, PR, green CI, stop before merge). Only merge and deploy to the homelab when explicitly asked for `/full-send`.
+- **Handoffs & Next Steps**: At meaningful milestones, report completed work, remaining tasks, PR status, and deployment steps. Always end coding responses with a short **Next Steps** section.
 
-## Safety & Hygiene
+## Safety, Hygiene & Continuous Improvement
 
 - **Dirty-tree hygiene**: Check `git status` before starting, never revert or overwrite unrelated dirty files, and run a `git diff` self-audit before committing or handing back.
-- **Branch cleanup**: Audit branches against the repository's actual default branch (accounting for squash-merges and cherry-picks). Remain read-only until explicit user approval.
-- **Design systems**: Respect the project's existing `DESIGN.md`, tokens, and component library first. Use `brand-guidelines` for visual identity/foundations, `design-unslop` when creating/reviewing/refining UI, and `design-bootstrapping` (with OpenPencil MCP via `tools/openpencil`) for larger mockup-driven projects.
-- **Retrospectives**: When identifying repeated agent mistakes, propose improvements to skills or `AGENTS.md`—never silently rewrite them without approval.
+- **Repo cleanup**: Audit branches, PRs, and issues against the repository's actual default branch (accounting for squash-merges and cherry-picks). Remain read-only until explicit user approval.
+- **Design systems**: Respect the project's `DESIGN.md`, tokens, and component library first. Use `brand-guidelines` for visual identity, `design-bootstrapping` (`tools/openpencil`) for mockup-driven exploration, and `design-unslop` to refine UI quality.
+- **Continuous improvement**: Capture reusable domain knowledge in project docs, architectural reasoning in ADRs, and workflow improvements via `development-retrospective`—never silently rewrite global instructions or skills without approval.

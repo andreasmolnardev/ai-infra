@@ -1,31 +1,33 @@
 ---
 name: implementation-verification
-description: Verifies builds, tests, runtime behavior, and plan acceptance criteria, enforcing honest separation between written code, passed tests, satisfied requirements, and deployment.
+description: Verifies builds, tests, runtime behavior, documentation consistency, and independent two-axis reviews (Standards + Specification, plus conditional Design review), enforcing honest 4-level completion reporting.
 ---
 
 # Implementation Verification
 
-Confirm that work actually functions and satisfies the goal before claiming completion.
+Confirm that work actually functions, satisfies the specification, and meets engineering and design standards before claiming completion.
 
-## Four Distinct Status Levels
+## Four Distinct Completion Levels
 
 Never conflate these in reports or handoffs:
 1. **Code written**: Files created or edited.
 2. **Tests & builds passed**: Typecheck, lint, unit/integration tests, and production build executed with observed output.
-3. **Requirements satisfied**: Every requirement and acceptance criterion in the active plan is verified against real behavior (not just assumed from unit tests).
+3. **Requirements verified**: Every requirement and acceptance criterion in the active plan is verified against real behavior and independent review.
 4. **Deployment completed**: Changes are built, pushed, and verified running in the target environment (`skills/deployment-verification`).
 
 ## Verification Checklist
 
-- [ ] Run the project's typecheck, linter, and test suite; quote or summarize actual results.
-- [ ] Run a build check if the project compiles or bundles.
-- [ ] Exercise the actual functionality (CLI, API, UI, or integration test) for both happy paths and key edge cases.
-- [ ] For service/daemon/container changes, verify against the rebuilt and restarted process—not a stale running instance.
-- [ ] For UI changes, check preview/DOM if available; if preview is unavailable in the current environment, explicitly state what was *not* visually verified.
-- [ ] For non-trivial or multi-client parity work, run a read-only adversarial self-review (e.g., via a subagent) comparing the original request against the actual diff and runtime behavior.
-- [ ] Cross-check every item in the active plan's `## Requirements` and `## Acceptance Criteria`.
-- [ ] Separate final verification output into: **Verified at runtime**, **Verified by static/unit check only**, and **Unverified (and why)**.
+- [ ] **Static & test checks**: Run typecheck, linter, test suite, and production build; summarize observed results.
+- [ ] **Runtime verification**: Exercise actual functionality (CLI, API, UI, or integration test) for happy paths and key edge cases. For service/daemon/container changes, verify against the rebuilt and restarted process—not a stale instance.
+- [ ] **UI preview honesty**: For UI changes, inspect rendered output at relevant viewports; if preview is unavailable, explicitly state what was *not* visually verified.
+- [ ] **Documentation consistency**: Confirm affected `GLOSSARY.md`, `ARCHITECTURE.md`, `DESIGN.md`, `docs/adr/`, and plan `Progress` were updated to match the implementation.
+- [ ] **Independent reviews (for substantial changes)** (`external/matt-pocock/code-review`):
+  - Use fresh-context reviewer subagent(s) to evaluate two axes:
+    1. **Standards review**: Compliance with `AGENTS.md`, `ARCHITECTURE.md`, ADRs, and engineering best practices.
+    2. **Specification review**: Compliance with the approved plan and acceptance criteria (no missing requirements or unrequested scope drift).
+    3. **Design review (conditional — substantial UI changes)**: Compliance with `DESIGN.md`, approved mockups, accessibility, and `skills/design-unslop`.
+- [ ] **3-bucket summary**: Separate final verification output into **Verified at runtime**, **Verified by static/unit check only**, and **Unverified (and why)**.
 
 ## Goal Completion Rule
 
-Do not mark a goal complete because one phase, a backend-only slice, or an initial scaffold is done. Report exact phase progress against the full plan.
+Do not mark a goal complete because one slice, a backend-only layer, or an initial scaffold is done. Report exact slice progress against the full plan.

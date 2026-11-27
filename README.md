@@ -24,6 +24,7 @@ ai-infra/
 │   └── archive/               # Completed/retired plans
 ├── skills/                    # Global, stack-agnostic workflow skills
 │   ├── development-workflow/
+│   ├── draft/
 │   ├── plan-management/
 │   ├── onboard-project/
 │   ├── adopt-agent/
@@ -67,14 +68,28 @@ ai-infra/
 3. **Global skills** (`skills/<name>/`) — loaded when relevant to the current workflow stage
 4. **Global `AGENTS.md`** — concise baseline rules
 
+## User-Facing Commands
+
+| Command | Responsibility |
+| --- | --- |
+| `/draft` | Discuss, challenge, model domain/ADRs, explore UI, and specify substantial work |
+| `/full-stop` | Default delivery: implement, prove, review, open PR, babysit CI, stop before merge |
+| `/full-send` | Explicit delivery: complete Full Stop, merge, deploy to homelab, verify live |
+| `/onboard-project` | Establish mandatory project knowledge (`AGENTS.md`, `GLOSSARY.md`, `ARCHITECTURE.md`, `DESIGN.md`, `plans/`) |
+| `/adopt-agent` | Connect a coding agent to `ai-infra` and validate external skill dependencies |
+| `/docs-audit` | Verify project documentation against actual implementation and open fix PR(s) |
+| `/repo-cleanup` | Read-only holistic audit of branches, PRs, issues, worktrees, and plans |
+| `/development-retrospective` | Capture project knowledge and propose agent workflow improvements |
+
 ## Skills Catalog
 
 ### Global Workflow Skills (`skills/`)
 
 | Skill | Used For |
 | --- | --- |
-| [`development-workflow`](skills/development-workflow/SKILL.md) | Orchestrates the 8-stage lifecycle (*Request & Probe → Grill Me → Plan → UI Design → Implementation → Verification → Integration & Cleanup → Handoff*) with a fast path for small tasks. |
-| [`plan-management`](skills/plan-management/SKILL.md) | Creates, maintains, and archives Git-based plans in `plans/active/` and `plans/archive/`, enforcing `grill-me` on new plans. |
+| [`development-workflow`](skills/development-workflow/SKILL.md) | Orchestrates the 9-stage lifecycle (*Discovery → Draft → Design & Prototyping → Spec & Approval → Vertical Slicing → Implementation → Verification & Review → Delivery → Handoff & Learning*) with a fast path for small tasks. |
+| [`draft`](skills/draft/SKILL.md) | Primary entry point (`/draft`) for planning and specifying substantial work; adaptively composes `grilling`, `domain-modeling`, design exploration, optional `wayfinder`, and `plan-management`. |
+| [`plan-management`](skills/plan-management/SKILL.md) | Creates, slices (vertical tracer-bullet slices), maintains, and archives Git-based plans in `plans/active/` and `plans/archive/`, separating `draft_completed` from `implementation_approved`. |
 | [`onboard-project`](skills/onboard-project/SKILL.md) | Integrates an existing repository into this workflow (`AGENTS.md`, `plans/`, stack references, local commands). |
 | [`adopt-agent`](skills/adopt-agent/SKILL.md) | Idempotently symlinks this repo's global `AGENTS.md`, `skills/`, `tools/`, and `external/` skills into a target agent's global config. |
 | [`brand-guidelines`](skills/brand-guidelines/SKILL.md) | Establishes and enforces product identity, reusable design tokens, and `DESIGN.md` conventions. |
@@ -109,7 +124,7 @@ All external skills are vendored snapshots version-pinned by commit SHA in [`ext
 
 | Source | Vendored Skills |
 | --- | --- |
-| **Matt Pocock** (`external/matt-pocock/`) | `grill-me`, `grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `tdd`, `diagnosing-bugs` |
+| **Matt Pocock** (`external/matt-pocock/`) | `grilling`, `domain-modeling`, `grill-me`, `grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `tdd`, `code-review`, `diagnosing-bugs`, `wayfinder`, `setup-matt-pocock-skills` |
 | **Expo** (`external/expo/`) | `expo-overview`, `expo-router`, `expo-native-ui`, `expo-dev-client`, `eas-workflows`, `eas-update` |
 | **Vercel** (`external/vercel/`) | `react-best-practices`, `react-native-skills`, `composition-patterns`, `web-design-guidelines` |
 | **Superpowers** (`external/other/superpowers/`) | `systematic-debugging`, `verification-before-completion`, `dispatching-parallel-agents` |

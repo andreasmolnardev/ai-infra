@@ -4,18 +4,23 @@
   "syncedAt": "2026-11-25T20:23:00Z",
   "sources": {
     "matt-pocock": {
-      "description": "Matt Pocock agent skills (Grill Me, Grill With Docs, To Spec, To Tickets, Implement, TDD, Diagnosing Bugs)",
+      "description": "Matt Pocock agent skills (Grilling, Domain Modeling, Grill Me, Grill With Docs, To Spec, To Tickets, Implement, TDD, Code Review, Diagnosing Bugs, Wayfinder, Setup)",
       "repository": "https://github.com/mattpocock/skills",
-      "pinnedRef": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
+      "pinnedRef": "bbadaa631c37af594e5a05c9cefacd9956136b18",
       "targetDir": "external/matt-pocock",
       "skills": [
+        "grilling",
+        "domain-modeling",
         "grill-me",
         "grill-with-docs",
         "to-spec",
         "to-tickets",
         "implement",
         "tdd",
-        "diagnosing-bugs"
+        "code-review",
+        "diagnosing-bugs",
+        "wayfinder",
+        "setup-matt-pocock-skills"
       ]
     },
     "expo": {
