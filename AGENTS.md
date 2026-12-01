@@ -7,7 +7,7 @@ These rules apply across all repositories unless explicitly overridden by a proj
 - Every onboarded project must maintain `AGENTS.md`, `GLOSSARY.md`, and `ARCHITECTURE.md` (plus `DESIGN.md` for UI projects and `docs/adr/` for significant architectural decisions).
 - Project-local `AGENTS.md` must reference these documents and specify when to consult them.
 - Load project knowledge progressively—never dump every document into context upfront.
-- Always challenge ambiguous, overloaded, or conflicting domain terminology; use canonical `GLOSSARY.md` terms across discussions, specs, docs, and code.
+- Always challenge ambiguous, overloaded, or conflicting domain terminology; keep `GLOSSARY.md` in pure domain language (file paths, package names, and raw DB/table identifiers belong in `ARCHITECTURE.md`) and use canonical terms across discussions, specs, docs, and code.
 - Keep `ARCHITECTURE.md` synchronized with actual implementation and record significant, hard-to-reverse trade-offs as ADRs under `docs/adr/`.
 - Update relevant project documentation as part of implementation.
 
@@ -15,12 +15,13 @@ These rules apply across all repositories unless explicitly overridden by a proj
 
 - **Skills are progressive**: Load only the skills relevant to the current task. Keep skills small, focused, and composable.
 - **Draft substantial work**: Use `/draft` (`skills/draft`) to explore, challenge, and specify substantial work. Skip formal drafting for trivial, unambiguous tasks.
-- **Investigate first, decide together**: Independently research discoverable facts; interview the user in dependency-aware rounds with a recommended answer for every decision.
+- **Investigate first, decide together**: Independently research discoverable facts and similar existing code, contracts, and issues first; walk through unresolved decisions one by one with concrete options and a recommended answer, preferring the host's structured `ask` tool (e.g., T3 Code `ask_question`) when asking questions during drafting or implementation.
 - **Plans are specs**: Git-based plans in `plans/active/` are the canonical implementation specifications. Define testing decisions and acceptance criteria before implementation.
 - **Drafting ≠ approval to implement**: Creating, drafting, or reviewing a plan does not authorize implementation. When resuming approved work, reopen only decisions affected by material changes.
 
 ## Implementation & Delegation
 
+- **Commit approved plans first**: When starting implementation (e.g., `/implement`, `/full-stop`, or `/full-send`) on an approved plan from `/draft`, commit the plan file first if it has uncommitted changes before writing implementation code.
 - **Vertical slices**: Prefer independently verifiable vertical (tracer-bullet) implementation slices over horizontal technology-layer assignments (except wide mechanical refactors).
 - **Parallel agents**: Execute unblocked slices in parallel where ownership and integration boundaries permit. Multiple agents in a shared checkout require explicit, non-overlapping file ownership; otherwise use isolated worktrees.
 - **TDD & continuous verification**: Use test-driven development (`external/matt-pocock/tdd`) where appropriate, testing observable behavior rather than internal implementation details.

@@ -61,6 +61,8 @@ implementation_approved: false
 
 1. **Draft before finalizing**: Substantial new plans go through `skills/draft` (`/draft`) before setting `status: reviewed` and `draft_completed: true`.
 2. **Drafting ≠ implementation approval**: Keep `implementation_approved: false` until the user explicitly authorizes implementation.
-3. **Reference, don't duplicate**: Link to `GLOSSARY.md`, `ARCHITECTURE.md`, `DESIGN.md`, and `docs/adr/` rather than duplicating permanent project knowledge. Avoid over-prescribing exact internal file paths unless critical to the spec.
-4. **Resuming approved plans**: Skip already resolved decisions; reopen only decisions affected by material changes.
-5. **Keep plans live**: Update `Progress` and `Delivery` as slices land.
+3. **Commit the approved plan first**: When starting implementation (e.g., `/implement`, `/full-stop`, or `/full-send`) on an approved plan from `/draft`, commit the plan file first if it has uncommitted changes before writing implementation code.
+4. **Structured questions**: When asking the user questions during drafting or implementation, prefer the host's structured `ask` tool (e.g., T3 Code `ask_question`) when available.
+5. **Reference, don't duplicate**: Link to `GLOSSARY.md`, `ARCHITECTURE.md`, `DESIGN.md`, and `docs/adr/` rather than duplicating permanent project knowledge. Avoid over-prescribing exact internal file paths unless critical to the spec.
+6. **Resuming approved plans**: Skip already resolved decisions; reopen only decisions affected by material changes.
+7. **Keep plans live**: Update `Progress` and `Delivery` as slices land.

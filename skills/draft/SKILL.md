@@ -31,14 +31,16 @@ Scale effort to task complexity—never ask questions just to satisfy a ceremony
 
 ## Procedure
 
-1. **Investigate facts independently**
+1. **Investigate facts & existing code first**
    - Inspect the repository, runtime state, and relevant project knowledge (`AGENTS.md`, `GLOSSARY.md`, `ARCHITECTURE.md`, `DESIGN.md`, `docs/adr/`).
+   - **Check similar existing code before proposing**: before proposing new APIs, SDK namespaces, schemas, or plans, inspect existing contract files, similar implementations, `git log`/active branch state, and relevant issue bodies and comments.
    - Never ask the user to establish facts you can determine from code, docs, or tools.
-2. **Challenge requirements & terminology**
-   - Always challenge ambiguous, overloaded, or conflicting domain terms; record confirmed terminology in `GLOSSARY.md` as it emerges.
-   - Surface hidden assumptions, architectural trade-offs, and concrete edge-case scenarios.
-3. **Resolve decisions in rounds**
-   - Group independent unresolved decisions together and provide a **recommended answer** for every decision.
+2. **Challenge assumptions & terminology**
+   - Always challenge ambiguous, overloaded, or conflicting domain terms; record confirmed terminology in `GLOSSARY.md` as it emerges (pure domain language only—keep file paths, package names, and raw DB/table identifiers in `ARCHITECTURE.md`).
+   - **Challenge assumptions harder**: actively probe sharp edge cases, unstated constraints, architectural trade-offs, and concrete user examples with their backing data sources before advancing to the next decision (do not auto-advance past unresolved probes on the same turn).
+3. **Resolve decisions one by one**
+   - Default to walking through decisions **one by one** (or closely coupled pairs at most—never batching multiple dense architectural questions, e.g., 5+ at once, into a single message; this overrides `grilling`'s full-frontier batching).
+   - Provide concrete options and a **recommended answer** for each decision, preferring the host's structured `ask` tool (e.g., T3 Code `ask_question`) when available.
    - Record significant architectural trade-offs as ADRs under `docs/adr/` when justified.
 4. **Explore UI or prototypes before final approval**
    - For substantial UI changes, run `skills/design-bootstrapping` (`tools/openpencil`) and `skills/brand-guidelines` during drafting so design decisions inform APIs, data models, and acceptance criteria.

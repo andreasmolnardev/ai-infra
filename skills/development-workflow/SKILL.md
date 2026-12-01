@@ -21,7 +21,7 @@ Even on the fast path, verify runtime behavior honestly and end with **Next Step
    - Inspect the repository, live runtime state (`git status`, running containers/services, target clients), and load project-local `AGENTS.md` + relevant `tools/` skills.
    - Classify task complexity (fast path vs. adaptive drafting vs. multi-session `wayfinder`).
 2. **Draft** (`skills/draft` → `grilling`, `domain-modeling`)
-   - Resolve requirements, domain terminology (`GLOSSARY.md`), decision dependencies, and architectural trade-offs (`docs/adr/`).
+   - Resolve requirements, domain terminology (`GLOSSARY.md`), and architectural trade-offs (`docs/adr/`) one decision at a time—preferring the host's structured `ask` tool (e.g., T3 Code `ask_question`) when available.
    - Skip already resolved decisions when resuming an approved plan.
 3. **Design & Prototyping** (`skills/brand-guidelines`, `skills/design-bootstrapping`, `tools/openpencil`, `skills/design-unslop`)
    - Run *before* final plan approval for substantial UI or technical-risk changes so design decisions inform APIs, data models, and acceptance criteria.
@@ -32,7 +32,8 @@ Even on the fast path, verify runtime behavior honestly and end with **Next Step
 5. **Implementation Slicing** (`skills/plan-management`, `external/matt-pocock/to-tickets` principles)
    - Decompose approved multi-session work into independently verifiable **vertical (tracer-bullet) slices** with explicit dependencies and ownership boundaries.
 6. **Implementation** (`external/matt-pocock/tdd`, `tools/` skills, parallel agents)
-   - Execute unblocked slices in parallel where ownership or worktree isolation permits.
+   - Before writing implementation code on an approved plan from `/draft` (e.g., via `/implement`, `/full-stop`, or `/full-send`), commit the plan file first if it has uncommitted changes.
+   - Execute unblocked slices in parallel where ownership or worktree isolation permits; prefer the host's structured `ask` tool (e.g., T3 Code `ask_question`) when asking the user questions.
    - Test observable behavior continuously; update `Progress` and affected project docs as you go.
 7. **Verification & Review** (`skills/implementation-verification`, `external/matt-pocock/code-review`)
    - Run builds, tests, runtime checks, documentation consistency checks, and independent Standards + Specification (+ Design for UI) reviews.
