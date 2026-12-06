@@ -20,7 +20,7 @@ Never conflate these in reports or handoffs:
 - [ ] **Static & test checks**: Run typecheck, linter, test suite, and production build; summarize observed results.
 - [ ] **Runtime verification**: Exercise actual functionality (CLI, API, UI, or integration test) for happy paths and key edge cases. For service/daemon/container changes, verify against the rebuilt and restarted process—not a stale instance.
 - [ ] **UI preview honesty**: For UI changes, inspect rendered output at relevant viewports; if preview is unavailable, explicitly state what was *not* visually verified.
-- [ ] **Documentation consistency**: Confirm affected `GLOSSARY.md`, `ARCHITECTURE.md`, `DESIGN.md`, `docs/adr/`, and plan `Progress` were updated to match the implementation.
+- [ ] **Documentation & architecture consistency**: Whenever an implemented plan changes anything about the system architecture (new endpoints, collections, env vars, boundaries, or flows), those changes must be reflected in `ARCHITECTURE.md` (and any affected `GLOSSARY.md`, `DESIGN.md`, `docs/adr/`, and plan `Progress`) before finishing or merging.
 - [ ] **Independent reviews (for substantial changes)** (`external/matt-pocock/code-review`):
   - Use fresh-context reviewer subagent(s) to evaluate two axes:
     1. **Standards review**: Compliance with `AGENTS.md`, `ARCHITECTURE.md`, ADRs, and engineering best practices.
