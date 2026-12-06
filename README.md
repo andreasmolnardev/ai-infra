@@ -31,6 +31,7 @@ ai-infra/
 │   ├── brand-guidelines/
 │   ├── design-bootstrapping/
 │   ├── design-unslop/
+│   ├── ux-walkthrough/
 │   ├── implementation-verification/
 │   ├── implementation-handoff/
 │   ├── local-cleanup/
@@ -95,6 +96,7 @@ ai-infra/
 | [`brand-guidelines`](skills/brand-guidelines/SKILL.md) | Establishes and enforces product identity, reusable design tokens, and `DESIGN.md` conventions. |
 | [`design-bootstrapping`](skills/design-bootstrapping/SKILL.md) | Brainstorms and builds editable UI mockups for larger projects using OpenPencil MCP (or Slopstack Design) and syncs approvals to the Git plan. |
 | [`design-unslop`](skills/design-unslop/SKILL.md) | Reviews and refines interfaces to remove generic AI-generated design patterns and improve visual hierarchy. |
+| [`ux-walkthrough`](skills/ux-walkthrough/SKILL.md) | Audits UIs via task-based cognitive walkthroughs of 4–6 end-to-end user journeys, checking dead ends, destructive-action safety, async recovery, microcopy, and modal/popover ergonomics. |
 | [`implementation-verification`](skills/implementation-verification/SKILL.md) | Verifies builds, tests, runtime behavior, stale daemons, UI previews, and plan acceptance criteria with honest 3-bucket reporting and adversarial self-review. |
 | [`implementation-handoff`](skills/implementation-handoff/SKILL.md) | Produces structured milestone/end-of-work summaries (completed work, verification status, remaining tasks, PR state, deployment steps) after a `git diff` self-audit. |
 | [`local-cleanup`](skills/local-cleanup/SKILL.md) | Post-task cleanup of the working tree: audits `git status`/`git diff`, removes scratch files and stray edits, and tidies task-scoped branches/worktrees. |
