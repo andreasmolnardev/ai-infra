@@ -28,7 +28,7 @@ Minimalism does not mean emptiness. Personality does not require decoration.
 ## Review Workflow
 
 1. **Inspect**: Understand the app's purpose, primary workflows, existing tokens/components, brand identity, and accessibility needs. Inspect the actual rendered UI whenever possible.
-2. **Identify**: Pinpoint concrete issues (where it occurs, why it hurts quality, whether it is systemic, and what a better alternative accomplishes).
+2. **Identify**: Explicitly check the UI for occurrences of any of the anti-patterns listed above, and pinpoint concrete issues (where each occurs, why it hurts quality, whether it is systemic, and what a better alternative accomplishes).
 3. **Propose**: Group changes into *Straightforward cleanup*, *Structural improvements*, and *Subjective design decisions*. For substantial/subjective changes, offer 2–3 meaningful structural alternatives (not just color/radius tweaks).
 4. **Review**: Use Slopstack Design for editable mockups if available; otherwise present concise written proposals or use the preview environment.
 5. **Implement**: Preserve functionality, reuse existing components/tokens, fix systemic issues at their source, and avoid unrelated refactors.
