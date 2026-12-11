@@ -42,5 +42,5 @@ These rules apply across all repositories unless explicitly overridden by a proj
 
 - **Dirty-tree hygiene**: Check `git status` and current branch (`git branch --show-current`) before starting, never revert or overwrite unrelated dirty files, and run a `git diff` self-audit before committing or handing back.
 - **Repo cleanup**: Audit branches, PRs, and issues against the repository's actual default branch (accounting for squash-merges and cherry-picks). Remain read-only until explicit user approval.
-- **Design systems**: Respect the project's `DESIGN.md`, tokens, and component library first. Use `brand-guidelines` for visual identity, `design-bootstrapping` (`tools/openpencil`) for mockup-driven exploration, and `design-unslop` to refine UI quality.
+- **Design systems**: Respect the project's `DESIGN.md`, tokens, and component library first. Use `brand-guidelines` for visual identity, `metadesign` and `metadesign-proposals` for living in-app web design wikis and Before/After component exploration, `design-bootstrapping` (`tools/openpencil`) for mockup-driven exploration, and `design-unslop` to refine UI quality.
 - **Continuous improvement**: Capture reusable domain knowledge in project docs, architectural reasoning in ADRs, and workflow improvements via `development-retrospective`—never silently rewrite global instructions or skills without approval.

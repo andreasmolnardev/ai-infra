@@ -90,16 +90,17 @@ Provide framework-agnostic, skill-driven conventions in `ai-infra` so any web ap
 
 ## Acceptance Criteria
 
-- [ ] `skills/metadesign/SKILL.md` exists and covers bootstrap, dev-only gating, registry/home/sidebar, Design System page, Component Showcase pages, and decoupled fixture data.
-- [ ] `skills/metadesign-proposals/SKILL.md` exists and covers 2-column Before/After layout, tabbed variants, isolated proposal forks, iterative finalization (no blind fork swap), and `.metadesign-archive/` build/typecheck exclusion.
-- [ ] `skills/design-unslop/SKILL.md` and `skills/brand-guidelines/SKILL.md` reference Metadesign appropriately without breaking standalone usage.
-- [ ] `README.md` and `AGENTS.md` list/reference the new skills accurately.
-- [ ] All skill frontmatter and cross-references are valid.
+- [x] `skills/metadesign/SKILL.md` exists and covers bootstrap, dev-only gating, registry/home/sidebar, Design System page, Component Showcase pages, and decoupled fixture data.
+- [x] `skills/metadesign-proposals/SKILL.md` exists and covers 2-column Before/After layout, tabbed variants, isolated proposal forks, iterative finalization (no blind fork swap), and `.metadesign-archive/` build/typecheck exclusion.
+- [x] `skills/design-unslop/SKILL.md` and `skills/brand-guidelines/SKILL.md` reference Metadesign appropriately without breaking standalone usage.
+- [x] `README.md` and `AGENTS.md` list/reference the new skills accurately.
+- [x] All skill frontmatter and cross-references are valid.
 
 ## Progress
 
-- 2026-12-11: Completed `/draft` and `/grill-me` decision discovery; wrote canonical plan in `plans/active/metadesign.md`.
+- 2026-12-11: Completed `/draft` and `/grill-me` decision discovery; wrote and committed canonical plan in `plans/active/metadesign.md`.
+- 2026-12-11: Implemented `skills/metadesign/SKILL.md`, `skills/metadesign-proposals/SKILL.md`, and integrated references across `skills/design-unslop/SKILL.md`, `skills/brand-guidelines/SKILL.md`, `README.md`, and `AGENTS.md`.
 
 ## Delivery
 
-- Pending user approval to begin implementation (`implementation_approved: false`).
+- Feature branch `feat/metadesign-skills` ready for PR review and merge. After merge, re-run Antigravity and Codex skill discovery (`skills/adopt-agent`) so both agents pick up `metadesign` and `metadesign-proposals`.
