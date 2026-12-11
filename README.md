@@ -31,6 +31,8 @@ ai-infra/
 │   ├── brand-guidelines/
 │   ├── design-bootstrapping/
 │   ├── design-unslop/
+│   ├── metadesign/
+│   ├── metadesign-proposals/
 │   ├── ux-walkthrough/
 │   ├── implementation-verification/
 │   ├── implementation-handoff/
@@ -96,6 +98,8 @@ ai-infra/
 | [`brand-guidelines`](skills/brand-guidelines/SKILL.md) | Establishes and enforces product identity, reusable design tokens, and `DESIGN.md` conventions. |
 | [`design-bootstrapping`](skills/design-bootstrapping/SKILL.md) | Brainstorms and builds editable UI mockups for larger projects using OpenPencil MCP (or Slopstack Design) and syncs approvals to the Git plan. |
 | [`design-unslop`](skills/design-unslop/SKILL.md) | Reviews and refines interfaces to remove generic AI-generated design patterns and improve visual hierarchy. |
+| [`metadesign`](skills/metadesign/SKILL.md) | Bootstraps and maintains a living, dev-only `/metadesign` wiki inside web apps (Design System, custom Component Showcases, and navigation registry). |
+| [`metadesign-proposals`](skills/metadesign-proposals/SKILL.md) | Creates, iterates on, finalizes, and archives isolated Before/After UI improvement proposals inside `/metadesign/proposals/<slug>`. |
 | [`ux-walkthrough`](skills/ux-walkthrough/SKILL.md) | Audits UIs via task-based cognitive walkthroughs of 4–6 end-to-end user journeys, checking dead ends, destructive-action safety, async recovery, microcopy, and modal/popover ergonomics. |
 | [`implementation-verification`](skills/implementation-verification/SKILL.md) | Verifies builds, tests, runtime behavior, stale daemons, UI previews, and plan acceptance criteria with honest 3-bucket reporting and adversarial self-review. |
 | [`implementation-handoff`](skills/implementation-handoff/SKILL.md) | Produces structured milestone/end-of-work summaries (completed work, verification status, remaining tasks, PR state, deployment steps) after a `git diff` self-audit. |

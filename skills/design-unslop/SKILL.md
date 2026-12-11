@@ -30,7 +30,7 @@ Minimalism does not mean emptiness. Personality does not require decoration.
 1. **Inspect**: Understand the app's purpose, primary workflows, existing tokens/components, brand identity, and accessibility needs. Inspect the actual rendered UI whenever possible.
 2. **Identify**: Explicitly check the UI for occurrences of any of the anti-patterns listed above, and pinpoint concrete issues (where each occurs, why it hurts quality, whether it is systemic, and what a better alternative accomplishes).
 3. **Propose**: Group changes into *Straightforward cleanup*, *Structural improvements*, and *Subjective design decisions*. For substantial/subjective changes, offer 2–3 meaningful structural alternatives (not just color/radius tweaks).
-4. **Review**: Use Slopstack Design for editable mockups if available; otherwise present concise written proposals or use the preview environment.
+4. **Review**: If the web app uses Metadesign (or the user wants live side-by-side comparison), use `skills/metadesign-proposals` to render Before/After variants in `/metadesign/proposals/<slug>`. Otherwise use OpenPencil / Slopstack Design if available, or present concise written proposals in the preview environment.
 5. **Implement**: Preserve functionality, reuse existing components/tokens, fix systemic issues at their source, and avoid unrelated refactors.
 6. **Verify**: Inspect the rendered UI at relevant viewports (hierarchy, density, contrast, responsiveness, accessibility). Never claim visual verification without actually inspecting the rendered result.
 
