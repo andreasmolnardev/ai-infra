@@ -23,7 +23,7 @@ Adapt paths to the app's router while preserving this logical structure:
   - `/metadesign` — Minimal home/index page with a clean sidebar and grouped links to Design System, Component Showcases, and active Proposals.
   - `/metadesign/design-system` — Live tokens and base primitives.
   - `/metadesign/components/<slug>` — Dedicated showcase page for a custom component.
-  - `/metadesign/proposals/<slug>` — Before/After proposal page (managed by `skills/metadesign-proposals`).
+  - `/metadesign/proposals/<slug>` — Feature- or initiative-scoped Before/After proposal page (managed by `skills/metadesign-proposals`), spanning one or multiple component revisions on a single page rather than one sidebar entry per component.
 - **Source & Registry**:
   - Keep metadesign pages, fixtures, and a lightweight typed registry/manifest (or file-based discovery) under a dedicated `metadesign/` folder (or the router's equivalent route group).
   - The registry drives both the sidebar and the `/metadesign` index page so adding a showcase or proposal automatically surfaces it.
@@ -32,7 +32,7 @@ Adapt paths to the app's router while preserving this logical structure:
 ## Page Anatomy
 
 ### 1. Home (`/metadesign`)
-- Clean left sidebar listing sections (`Design System`, `Components`, `Proposals`).
+- Clean left sidebar listing sections (`Design System`, `Components`, `Proposals`). Keep `Proposals` scoped to features/initiatives rather than individual components.
 - Minimal index page with multi-column links to all custom component showcases and active proposals (inspired by shadcn's Components index).
 
 ### 2. Design System (`/metadesign/design-system`)
