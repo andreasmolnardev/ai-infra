@@ -27,9 +27,9 @@ Minimalism does not mean emptiness. Personality does not require decoration.
 
 ## Review Workflow
 
-1. **Inspect**: Understand the app's purpose, primary workflows, existing tokens/components, brand identity, and accessibility needs. Inspect the actual rendered UI whenever possible.
-2. **Identify**: Explicitly check the UI for occurrences of any of the anti-patterns listed above, and pinpoint concrete issues (where each occurs, why it hurts quality, whether it is systemic, and what a better alternative accomplishes).
-3. **Propose**: Group changes into *Straightforward cleanup*, *Structural improvements*, and *Subjective design decisions*. For substantial/subjective changes, offer 2–3 meaningful structural alternatives (not just color/radius tweaks).
+1. **Inspect**: Enumerate all relevant UI views, modals, and style files before reviewing. Understand the app's purpose, primary workflows, existing tokens/components, brand identity, and accessibility needs, and inspect the actual rendered UI whenever possible.
+2. **Identify**: Run a dedicated pass across every anti-pattern category listed above (Layout, Typography & copy, Visual styling, Components, Motion) over the full UI surface—using targeted searches (e.g., headings + sibling `<p>` descriptions, badges/pills, hardcoded colors, animations) rather than sampling only the top of large files. Pinpoint concrete issues (where each occurs, why it hurts quality, whether it is systemic, and what a better alternative accomplishes).
+3. **Propose**: Group changes into *Straightforward cleanup*, *Structural improvements*, and *Subjective design decisions*, and briefly note any anti-pattern category that was checked and found clean so coverage is explicit. For substantial/subjective changes, offer 2–3 meaningful structural alternatives (not just color/radius tweaks).
 4. **Review**: If the web app uses Metadesign (or the user wants live side-by-side comparison), use `skills/metadesign-proposals` to render Before/After variants in `/metadesign/proposals/<slug>`. Otherwise use OpenPencil / Slopstack Design if available, or present concise written proposals in the preview environment.
 5. **Implement**: Preserve functionality, reuse existing components/tokens, fix systemic issues at their source, and avoid unrelated refactors.
 6. **Verify**: Inspect the rendered UI at relevant viewports (hierarchy, density, contrast, responsiveness, accessibility). Never claim visual verification without actually inspecting the rendered result.
@@ -40,3 +40,4 @@ Minimalism does not mean emptiness. Personality does not require decoration.
 - Never remove useful information to achieve minimalism, and never sacrifice accessibility.
 - Project-local `DESIGN.md` and design-system conventions always take precedence.
 - Every visual element must have a reason to exist.
+- Never sample a few files and call an audit complete—cover all UI surfaces (including secondary modals and long settings files) or explicitly state what was out of scope.
