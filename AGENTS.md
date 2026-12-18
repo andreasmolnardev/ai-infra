@@ -35,6 +35,7 @@ These rules apply across all repositories unless explicitly overridden by a proj
   2. Tests / builds passed
   3. Requirements satisfied
   4. Deployment completed
+- **Visual proof for UI work**: For any UI, layout, or styling change, never hand back on tests/build alone—capture and embed rendered screenshots of the affected views as proof (using local dev or dev-only preview routes), and visually inspect them for wasted space, redundant headings/eyebrows, or broken hierarchy before replying.
 - **Delivery modes**: Default "complete this goal" uses `/full-stop` (prove, PR, green CI, stop before merge). Only merge and deploy to the homelab when explicitly asked for `/full-send`.
 - **Handoffs & Next Steps**: At meaningful milestones, report completed work, remaining tasks, PR status, and deployment steps. Always end coding responses with a short **Next Steps** section.
 

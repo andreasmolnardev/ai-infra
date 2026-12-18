@@ -34,6 +34,12 @@ Minimalism does not mean emptiness. Personality does not require decoration.
 5. **Implement**: Preserve functionality, reuse existing components/tokens, fix systemic issues at their source, and avoid unrelated refactors.
 6. **Verify**: Inspect the rendered UI at relevant viewports (hierarchy, density, contrast, responsiveness, accessibility). Never claim visual verification without actually inspecting the rendered result.
 
+## Visual Verification Loop (Mandatory)
+
+- Never run a CSS-only unslop pass. Capture and inspect rendered screenshots of every affected view before and after edits.
+- Explicitly audit above-the-fold space efficiency: flag and remove redundant top rails/breadcrumbs, stacked eyebrow + oversized heading + filler subtitle blocks, and low-density single-column forms.
+- Always embed the updated screenshots in chat as proof before handing back.
+
 ## Rules
 
 - Do not redesign for its own sake or swap one generic aesthetic for another.
