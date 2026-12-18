@@ -64,8 +64,14 @@ Create a dedicated showcase page for **custom application components** (anything
 3. Render meaningful variants and edge states (empty, long text, error, loading) rather than a single happy path.
 4. Register the component in the metadesign registry so it appears in the sidebar and home index.
 
+### Implementing a Proposal
+1. **Apply changes to production**: Implement the agreed proposal changes in the real production component(s).
+2. **Update affected component showcases**: If the proposal updates any component listed under `Components` (`/metadesign/components/<slug>`), update the component showcase shown there (props/fixtures, variants, states, and usage snippet) so it reflects the updated component.
+3. **Move to archived proposals**: Move `metadesign/proposals/<slug>/` to `.metadesign-archive/<slug>/` and remove it from active `Proposals` in the metadesign registry/sidebar (keeping `.metadesign-archive` excluded from `tsconfig.json`, linters, and production builds).
+
 ## Rules
 
 - Never duplicate or fork production component code for a showcase—only `skills/metadesign-proposals` creates temporary isolated forks.
+- When implementing a proposal, move it to archived proposals (`.metadesign-archive/<slug>/`, out of active `Proposals`) and update any affected component listed under `Components` (`/metadesign/components/<slug>`) so its showcase stays accurate.
 - Keep `DESIGN.md` concise and synchronized with `/metadesign/design-system` when tokens or conventions change.
 - Verify the rendered `/metadesign` pages in the browser (hierarchy, contrast, light/dark mode, no broken imports) before claiming completion.
